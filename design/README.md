@@ -1,5 +1,7 @@
 # Sơ đồ và bản phác giao diện
 
+Thư mục screens chứa 54 ảnh chụp giao diện của bản chạy thử trên Edge. Tên tệp kết thúc bằng 1440 hoặc 390 theo chiều rộng khung nhìn. Các ảnh này ghi nhận sản phẩm sau khi triển khai. Mở [bảng kiểm kê](../docs/screen-list.md) để xem bản phác SVG trước khi triển khai.
+
 Tệp SVG trong mockups có thể nhập vào Figma. Mỗi màn hình có hai khung 1280 × 800 và 390 × 844. Đây là phác thảo trước khi triển khai, cần nhóm duyệt và bổ sung liên kết Figma hoặc Canva thật.
 
 - Trang chủ → Đề cương → Mô phỏng mẫu → Đăng nhập hoặc Góp ý → Quản trị viên duyệt.
