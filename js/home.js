@@ -1,8 +1,8 @@
 (() => {
   'use strict';
   const root = document.documentElement;
-  const one = selector => document.querySelector(selector);
-  const all = selector => Array.from(document.querySelectorAll(selector));
+  const one = (selector) => document.querySelector(selector);
+  const all = (selector) => Array.from(document.querySelectorAll(selector));
   const mobile = matchMedia('(max-width: 1023px)');
   const phone = matchMedia('(max-width: 599px)');
 
@@ -39,18 +39,20 @@
       synchronize();
     }
   });
-  document.addEventListener('pointerdown', playback, {once: true});
+  document.addEventListener('pointerdown', playback, { once: true });
 
   let offline = false;
   function fallback() {
     if (offline) return;
     offline = true;
-    videos.forEach(v => v.src = 'assets/media/plate.mp4');
+    videos.forEach((v) => (v.src = 'assets/media/plate.mp4'));
     playback();
   }
-  videos.forEach(v=>v.addEventListener('error',fallback,{once:true}));
-  if(location.protocol==='file:' || !navigator.onLine || videos.some(v=>v.error)) fallback();
-  setTimeout(()=>{ if(videos.some(v=>v.readyState<2)) fallback(); },4000);
+  videos.forEach((v) => v.addEventListener('error', fallback, { once: true }));
+  if (!navigator.onLine || videos.some((v) => v.error)) fallback();
+  setTimeout(() => {
+    if (videos.some((v) => v.readyState < 2)) fallback();
+  }, 4000);
   // Each disclosure group has at most one expanded item.
   const navigation = one('nav');
   const burger = one('.burger');
@@ -78,7 +80,7 @@
   function setMenu(open) {
     if (menuState() === open) return;
     if (!open && menu.contains(document.activeElement)) {
-      (mobile.matches ? burger : one('.logo')).focus({preventScroll: true});
+      (mobile.matches ? burger : one('.logo')).focus({ preventScroll: true });
     }
     document.body.classList.toggle('nav-open', open);
     menu.inert = !open;
@@ -94,23 +96,23 @@
     }
   }
   burger.addEventListener('click', () => setMenu(!menuState()));
-  document.addEventListener('click', event => {
+  document.addEventListener('click', (event) => {
     if (event.target.closest('a')) setMenu(false);
     if (!event.target.closest('.dropdown button')) expand(desktopButtons);
   });
-  document.addEventListener('focusin', event => {
+  document.addEventListener('focusin', (event) => {
     if (!navigation.contains(event.target)) expand(desktopButtons);
   });
-  document.addEventListener('keydown', event => {
+  document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
       if (menuState()) {
         setMenu(false);
-        burger.focus({preventScroll: true});
+        burger.focus({ preventScroll: true });
       }
       const active = one('.dropdown [aria-expanded="true"]');
       if (active) {
         expand(desktopButtons);
-        active.focus({preventScroll: true});
+        active.focus({ preventScroll: true });
       }
     }
     if (event.key === 'Tab' && menuState()) {
@@ -162,32 +164,51 @@
     const QUINT = 'cubic-bezier(.22,1,.36,1)';
     const QUART = 'cubic-bezier(.25,1,.5,1)';
     const TYPE = 'cubic-bezier(.22,.85,.24,1)';
-    const rise = amount => [
-      {opacity: 0, transform: 'translateY(' + (amount * s) + 'px)'},
-      {opacity: 1, transform: 'translateY(0)'}
+    const rise = (amount) => [
+      { opacity: 0, transform: 'translateY(' + amount * s + 'px)' },
+      { opacity: 1, transform: 'translateY(0)' },
     ];
-    const wipe = [{clipPath: 'inset(0 100% 0 0)'}, {clipPath: 'inset(0 0% 0 0)'}];
+    const wipe = [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)' }];
 
     function cue(selector, frames, time, duration, easing, stagger = 0) {
       all(selector).forEach((element, i) => {
         const motion = element.animate(frames, {
-          delay: ms * (time + i * stagger), duration: ms * duration, easing, fill: 'both'
+          delay: ms * (time + i * stagger),
+          duration: ms * duration,
+          easing,
+          fill: 'both',
         });
         running.push(motion);
       });
     }
     try {
-      cue('.logo', [{opacity: 0, transform: 'scale(.9)'}, {opacity: 1, transform: 'scale(1)'}], 0, .70, EXPO);
-      cue('.nav-link', rise(7), .12, .62, QUINT, .055);
-      cue('.burger', [{opacity: 0}, {opacity: 1}], .18, .55, QUART);
-      cue('.btn-top', wipe, .28, .66, EXPO);
-      cue('h1 .ln > span', [{transform: 'translateY(120%)'}, {transform: 'translateY(0)'}], .34, .98, TYPE, .09);
-      cue('.sub', rise(14), .74, .72, QUINT);
-      cue('.btn-cta', wipe, .90, .70, EXPO);
-      cue('.rule', [{transform: 'scaleY(0)'}, {transform: 'scaleY(1)'}], .98, .60, QUART, .07);
-      cue('.num', rise(12), 1.04, .66, QUINT, .085);
-      cue('.lab', rise(10), 1.10, .62, QUINT, .085);
-      Promise.all(running.map(a => a.finished)).then(finishIntro, finishIntro);
+      cue(
+        '.logo',
+        [
+          { opacity: 0, transform: 'scale(.9)' },
+          { opacity: 1, transform: 'scale(1)' },
+        ],
+        0,
+        0.7,
+        EXPO
+      );
+      cue('.nav-link', rise(7), 0.12, 0.62, QUINT, 0.055);
+      cue('.burger', [{ opacity: 0 }, { opacity: 1 }], 0.18, 0.55, QUART);
+      cue('.btn-top', wipe, 0.28, 0.66, EXPO);
+      cue(
+        'h1 .ln > span',
+        [{ transform: 'translateY(120%)' }, { transform: 'translateY(0)' }],
+        0.34,
+        0.98,
+        TYPE,
+        0.09
+      );
+      cue('.sub', rise(14), 0.74, 0.72, QUINT);
+      cue('.btn-cta', wipe, 0.9, 0.7, EXPO);
+      cue('.rule', [{ transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }], 0.98, 0.6, QUART, 0.07);
+      cue('.num', rise(12), 1.04, 0.66, QUINT, 0.085);
+      cue('.lab', rise(10), 1.1, 0.62, QUINT, 0.085);
+      Promise.all(running.map((a) => a.finished)).then(finishIntro, finishIntro);
     } catch {
       finishIntro();
     }
@@ -206,14 +227,22 @@
   setTimeout(scheduleIntro, 1000);
 })();
 
-const base='./';
-loadData().then(()=>{
-  ['chapters','attackScenarios','awarenessQuestions'].forEach((table,i)=>{
-    document.querySelectorAll('.num')[i].textContent=String(available(table).length).padStart(2,'0');
+const base = './';
+loadData()
+  .then(() => {
+    ['chapters', 'attackScenarios', 'awarenessQuestions'].forEach((table, i) => {
+      document.querySelectorAll('.num')[i].textContent = String(available(table).length).padStart(
+        2,
+        '0'
+      );
+    });
+    if (user)
+      document.querySelectorAll('.btn-top,.btn-menu').forEach((a) => {
+        a.href = 'html/' + user.role + '-dashboard.html';
+        a.querySelector('span').textContent = 'Vào hệ thống';
+      });
+  })
+  .catch(() => {
+    document.querySelector('.sub').textContent =
+      'Không tải được dữ liệu. Kiểm tra bộ nhớ trình duyệt và tải lại trang.';
   });
-  if(user) document.querySelectorAll('.btn-top,.btn-menu').forEach(a=>{
-    a.href='html/'+user.role+'-dashboard.html';
-    a.querySelector('span').textContent='Vào hệ thống';
-  });
-}).catch(()=>{ document.querySelector('.sub').textContent='Không tải được dữ liệu. Kiểm tra bộ nhớ trình duyệt và tải lại trang.'; });
-
